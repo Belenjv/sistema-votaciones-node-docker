@@ -1,0 +1,40 @@
+<%- include('../partials/header') %>
+
+<section class="card">
+  <div class="title-row">
+    <h1>Mesas electorales</h1>
+    <a class="btn" href="/mesas/nueva">Nueva mesa</a>
+  </div>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Código</th>
+        <th>Ubicación</th>
+        <th>Votación</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% mesas.forEach(function(mesa) { %>
+        <tr>
+          <td><%= mesa.id %></td>
+          <td><%= mesa.codigo %></td>
+          <td><%= mesa.ubicacion %></td>
+          <td><%= mesa.votacion %></td>
+          <td><span class="badge"><%= mesa.estado %></span></td>
+          <td class="actions">
+            <a class="btn secondary" href="/mesas/<%= mesa.id %>/editar">Editar</a>
+            <form action="/mesas/<%= mesa.id %>/eliminar" method="POST" class="inline-form" onsubmit="return confirm('¿Desea eliminar esta mesa?')">
+              <button class="btn danger" type="submit">Eliminar</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</section>
+
+<%- include('../partials/footer') %>

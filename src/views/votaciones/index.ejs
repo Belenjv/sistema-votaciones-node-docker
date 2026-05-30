@@ -1,0 +1,40 @@
+<%- include('../partials/header') %>
+
+<section class="card">
+  <div class="title-row">
+    <h1>Votaciones</h1>
+    <a class="btn" href="/votaciones/nueva">Nueva votación</a>
+  </div>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Inicio</th>
+        <th>Fin</th>
+        <th>Estado</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% votaciones.forEach(function(votacion) { %>
+        <tr>
+          <td><%= votacion.id %></td>
+          <td><%= votacion.nombre %></td>
+          <td><%= votacion.fecha_inicio.toISOString().slice(0, 10) %></td>
+          <td><%= votacion.fecha_fin.toISOString().slice(0, 10) %></td>
+          <td><span class="badge"><%= votacion.estado %></span></td>
+          <td class="actions">
+            <a class="btn secondary" href="/votaciones/<%= votacion.id %>/editar">Editar</a>
+            <form action="/votaciones/<%= votacion.id %>/eliminar" method="POST" class="inline-form" onsubmit="return confirm('¿Desea eliminar esta votación?')">
+              <button class="btn danger" type="submit">Eliminar</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</section>
+
+<%- include('../partials/footer') %>

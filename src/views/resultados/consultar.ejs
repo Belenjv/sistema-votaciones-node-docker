@@ -1,0 +1,87 @@
+<%- include('../partials/header') %>
+
+<section class="card">
+  <h1>Consultar resultados</h1>
+
+  <form method="GET" action="/resultados/consultar">
+    <div class="form-row">
+      <label>Seleccione una votación</label>
+      <select name="votacion_id" required>
+        <option value="">Seleccione una votación</option>
+        <% votaciones.forEach(function(votacion) { %>
+          <option value="<%= votacion.id %>" <%= Number(votacionId) === votacion.id ? 'selected' : '' %>>
+            <%= votacion.nombre %>
+          </option>
+        <% }) %>
+      </select>
+    </div>
+
+    <button class="btn" type="submit">Consultar</button>
+  </form>
+</section>
+
+<% if (votacionId) { %>
+  <section class="card">
+    <h2>Resumen por candidato</h2>
+
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Candidato / Opción</th>
+          <th>Total de votos</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (resumen.length === 0) { %>
+          <tr>
+            <td colspan="2">No hay resultados registrados.</td>
+          </tr>
+        <% } %>
+
+        <% resumen.forEach(function(fila) { %>
+          <tr>
+            <td><%= fila.candidato %></td>
+            <td><%= fila.total_votos %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Detalle por mesa</h2>
+
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Mesa</th>
+          <th>Ubicación</th>
+          <th>Candidato</th>
+          <th>Votos</th>
+          <th>Registrado por</th>
+          <th>Fecha</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% if (detalle.length === 0) { %>
+          <tr>
+            <td colspan="6">No hay detalle registrado.</td>
+          </tr>
+        <% } %>
+
+        <% detalle.forEach(function(fila) { %>
+          <tr>
+            <td><%= fila.mesa %></td>
+            <td><%= fila.ubicacion %></td>
+            <td><%= fila.candidato %></td>
+            <td><%= fila.votos %></td>
+            <td><%= fila.registrado_por || 'Sin usuario' %></td>
+            <td><%= fila.created_at.toISOString().replace('T', ' ').slice(0, 19) %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </section>
+<% } %>
+
+<%- include('../partials/footer') %>

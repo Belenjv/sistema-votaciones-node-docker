@@ -1,0 +1,44 @@
+<%- include('../partials/header') %>
+
+<section class="card">
+  <h1>Registrar resultados</h1>
+  <p>Ingrese los votos obtenidos por cada candidato u opción en una mesa electoral.</p>
+
+  <form method="POST" action="/resultados/registrar">
+    <div class="form-row">
+      <label>Votación</label>
+      <select name="votacion_id" required>
+        <option value="">Seleccione una votación</option>
+        <% votaciones.forEach(function(votacion) { %>
+          <option value="<%= votacion.id %>"><%= votacion.nombre %></option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div class="form-row">
+      <label>Mesa</label>
+      <select name="mesa_id" required>
+        <option value="">Seleccione una mesa</option>
+        <% mesas.forEach(function(mesa) { %>
+          <option value="<%= mesa.id %>">
+            <%= mesa.votacion %> - <%= mesa.codigo %> - <%= mesa.ubicacion %>
+          </option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div class="form-row">
+      <label>Candidato / Opción</label>
+      <input type="text" name="candidato" required maxlength="120" placeholder="Ejemplo: Candidato A">
+    </div>
+
+    <div class="form-row">
+      <label>Cantidad de votos</label>
+      <input type="number" name="votos" required min="0" value="0">
+    </div>
+
+    <button class="btn success" type="submit">Registrar resultado</button>
+  </form>
+</section>
+
+<%- include('../partials/footer') %>

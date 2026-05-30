@@ -1,0 +1,48 @@
+<%- include('../partials/header') %>
+
+<section class="card">
+  <div class="title-row">
+    <h1>Usuarios</h1>
+    <% if (currentUser.rol === 'admin') { %>
+      <a class="btn" href="/usuarios/nuevo">Nuevo usuario</a>
+    <% } %>
+  </div>
+
+  <table class="table">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Correo</th>
+        <th>Rol</th>
+        <th>Estado</th>
+        <th>Fecha creación</th>
+        <% if (currentUser.rol === 'admin') { %>
+          <th>Acciones</th>
+        <% } %>
+      </tr>
+    </thead>
+    <tbody>
+      <% usuarios.forEach(function(usuario) { %>
+        <tr>
+          <td><%= usuario.id %></td>
+          <td><%= usuario.nombre %></td>
+          <td><%= usuario.email %></td>
+          <td><span class="badge"><%= usuario.rol %></span></td>
+          <td><%= usuario.estado ? 'Activo' : 'Inactivo' %></td>
+          <td><%= usuario.created_at.toISOString().slice(0, 10) %></td>
+          <% if (currentUser.rol === 'admin') { %>
+            <td class="actions">
+              <a class="btn secondary" href="/usuarios/<%= usuario.id %>/editar">Editar</a>
+              <form action="/usuarios/<%= usuario.id %>/desactivar" method="POST" class="inline-form" onsubmit="return confirm('¿Desea desactivar este usuario?')">
+                <button class="btn danger" type="submit">Desactivar</button>
+              </form>
+            </td>
+          <% } %>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</section>
+
+<%- include('../partials/footer') %>

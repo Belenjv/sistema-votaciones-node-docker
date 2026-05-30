@@ -1,0 +1,41 @@
+<%- include('../partials/header') %>
+
+<section class="card">
+  <h1>Panel principal</h1>
+  <p>El sistema permite administrar usuarios, crear votaciones, gestionar mesas electorales, registrar votos y consultar resultados consolidados.</p>
+</section>
+
+<section class="grid">
+  <div class="stat">
+    <h2><%= stats.usuarios %></h2>
+    <p>Usuarios activos</p>
+  </div>
+
+  <div class="stat">
+    <h2><%= stats.votaciones %></h2>
+    <p>Votaciones</p>
+  </div>
+
+  <div class="stat">
+    <h2><%= stats.mesas %></h2>
+    <p>Mesas registradas</p>
+  </div>
+
+  <div class="stat">
+    <h2><%= stats.votos %></h2>
+    <p>Votos registrados</p>
+  </div>
+</section>
+
+<section class="card">
+  <h2>Flujo del sistema</h2>
+  <ol>
+    <li>Crear usuarios del sistema.</li>
+    <li>Crear una votación.</li>
+    <li>Crear mesas electorales para la votación.</li>
+    <li>Registrar votos por candidato y mesa.</li>
+    <li>Consultar los resultados consolidados.</li>
+  </ol>
+</section>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,42 @@
+<%- include('../partials/header') %>
+
+<section class="card">
+  <h1><%= title %></h1>
+
+  <form method="POST" action="<%= action %>">
+    <div class="form-row">
+      <label>Código de mesa</label>
+      <input type="text" name="codigo" value="<%= mesa ? mesa.codigo : '' %>" required maxlength="30" placeholder="MESA-001">
+    </div>
+
+    <div class="form-row">
+      <label>Ubicación</label>
+      <input type="text" name="ubicacion" value="<%= mesa ? mesa.ubicacion : '' %>" required maxlength="150" placeholder="Salón 101">
+    </div>
+
+    <div class="form-row">
+      <label>Votación</label>
+      <select name="votacion_id" required>
+        <option value="">Seleccione una votación</option>
+        <% votaciones.forEach(function(votacion) { %>
+          <option value="<%= votacion.id %>" <%= mesa && mesa.votacion_id === votacion.id ? 'selected' : '' %>>
+            <%= votacion.nombre %>
+          </option>
+        <% }) %>
+      </select>
+    </div>
+
+    <div class="form-row">
+      <label>Estado</label>
+      <select name="estado">
+        <option value="activa" <%= !mesa || mesa.estado === 'activa' ? 'selected' : '' %>>Activa</option>
+        <option value="cerrada" <%= mesa && mesa.estado === 'cerrada' ? 'selected' : '' %>>Cerrada</option>
+      </select>
+    </div>
+
+    <button class="btn success" type="submit">Guardar</button>
+    <a class="btn secondary" href="/mesas">Cancelar</a>
+  </form>
+</section>
+
+<%- include('../partials/footer') %>

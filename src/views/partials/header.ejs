@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title><%= title %> | Sistema de Votaciones</title>
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <% if (currentUser) { %>
+    <header class="topbar">
+      <div>
+        <strong>Sistema de Votaciones</strong>
+        <span>| <%= currentUser.nombre %> (<%= currentUser.rol %>)</span>
+      </div>
+      <nav>
+        <a href="/dashboard">Inicio</a>
+        <a href="/usuarios">Usuarios</a>
+        <a href="/votaciones">Votaciones</a>
+        <a href="/mesas">Mesas</a>
+        <a href="/resultados/registrar">Registrar resultados</a>
+        <a href="/resultados/consultar">Consultar resultados</a>
+        <form action="/logout" method="POST" class="inline-form">
+          <button class="link-button" type="submit">Salir</button>
+        </form>
+      </nav>
+    </header>
+  <% } %>
+
+  <main class="<%= currentUser ? 'container' : 'login-page' %>">
+    <% if (error && error.length) { %>
+      <% error.forEach(function(message) { %>
+        <div class="alert error"><%= message %></div>
+      <% }) %>
+    <% } %>
+
+    <% if (success && success.length) { %>
+      <% success.forEach(function(message) { %>
+        <div class="alert success"><%= message %></div>
+      <% }) %>
+    <% } %>

@@ -1,0 +1,41 @@
+<%- include('../partials/header') %>
+
+<section class="card">
+  <h1><%= title %></h1>
+
+  <form method="POST" action="<%= action %>">
+    <div class="form-row">
+      <label>Nombre de la votación</label>
+      <input type="text" name="nombre" value="<%= votacion ? votacion.nombre : '' %>" required maxlength="120">
+    </div>
+
+    <div class="form-row">
+      <label>Descripción</label>
+      <textarea name="descripcion"><%= votacion ? votacion.descripcion : '' %></textarea>
+    </div>
+
+    <div class="form-row">
+      <label>Fecha de inicio</label>
+      <input type="date" name="fecha_inicio" value="<%= votacion ? votacion.fecha_inicio.toISOString().slice(0, 10) : '' %>" required>
+    </div>
+
+    <div class="form-row">
+      <label>Fecha de fin</label>
+      <input type="date" name="fecha_fin" value="<%= votacion ? votacion.fecha_fin.toISOString().slice(0, 10) : '' %>" required>
+    </div>
+
+    <div class="form-row">
+      <label>Estado</label>
+      <select name="estado">
+        <option value="planificada" <%= !votacion || votacion.estado === 'planificada' ? 'selected' : '' %>>Planificada</option>
+        <option value="activa" <%= votacion && votacion.estado === 'activa' ? 'selected' : '' %>>Activa</option>
+        <option value="cerrada" <%= votacion && votacion.estado === 'cerrada' ? 'selected' : '' %>>Cerrada</option>
+      </select>
+    </div>
+
+    <button class="btn success" type="submit">Guardar</button>
+    <a class="btn secondary" href="/votaciones">Cancelar</a>
+  </form>
+</section>
+
+<%- include('../partials/footer') %>

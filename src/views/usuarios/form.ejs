@@ -1,0 +1,43 @@
+<%- include('../partials/header') %>
+
+<section class="card">
+  <h1><%= title %></h1>
+
+  <form method="POST" action="<%= action %>">
+    <div class="form-row">
+      <label>Nombre</label>
+      <input type="text" name="nombre" value="<%= usuario ? usuario.nombre : '' %>" required maxlength="100">
+    </div>
+
+    <div class="form-row">
+      <label>Correo</label>
+      <input type="email" name="email" value="<%= usuario ? usuario.email : '' %>" required maxlength="120">
+    </div>
+
+    <div class="form-row">
+      <label>Contraseña <%= usuario ? '(dejar vacía para no cambiar)' : '' %></label>
+      <input type="password" name="password" <%= usuario ? '' : 'required' %>>
+    </div>
+
+    <div class="form-row">
+      <label>Rol</label>
+      <select name="rol">
+        <option value="admin" <%= usuario && usuario.rol === 'admin' ? 'selected' : '' %>>Administrador</option>
+        <option value="operador" <%= !usuario || usuario.rol === 'operador' ? 'selected' : '' %>>Operador</option>
+        <option value="auditor" <%= usuario && usuario.rol === 'auditor' ? 'selected' : '' %>>Auditor</option>
+      </select>
+    </div>
+
+    <div class="form-row">
+      <label class="checkbox-label">
+        <input type="checkbox" name="estado" value="1" <%= !usuario || usuario.estado ? 'checked' : '' %>>
+        Usuario activo
+      </label>
+    </div>
+
+    <button class="btn success" type="submit">Guardar</button>
+    <a class="btn secondary" href="/usuarios">Cancelar</a>
+  </form>
+</section>
+
+<%- include('../partials/footer') %>
